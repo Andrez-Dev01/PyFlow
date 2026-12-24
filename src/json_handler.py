@@ -31,7 +31,7 @@ def validate_records(records, source):
         raise ValueError(f"Expected a list of records in {source}")
 
     if len(records) == 0:
-        raise ValueError(f"No characters found in {source}")
+        raise ValueError(f"No records found in {source}")
 
     for index, record in enumerate(records, start=1):
         if not isinstance(record, dict):

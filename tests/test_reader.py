@@ -27,7 +27,7 @@ def test_empty_file_raises(tmp_path):
     empty = tmp_path / "empty.csv"
     empty.write_text("", encoding="utf-8")
 
-    with pytest.raises(ValueError, match="No characters found"):
+    with pytest.raises(ValueError, match="No records found"):
         load_csv(empty)
 
 
@@ -35,7 +35,7 @@ def test_header_only_file_raises(tmp_path):
     header_only = tmp_path / "header.csv"
     header_only.write_text(",".join(EXPECTED_FIELDS) + "\n", encoding="utf-8")
 
-    with pytest.raises(ValueError, match="No characters found"):
+    with pytest.raises(ValueError, match="No records found"):
         load_csv(header_only)
 
 

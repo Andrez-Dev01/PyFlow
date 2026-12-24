@@ -58,7 +58,7 @@ def test_empty_json_list_raises(tmp_path):
     path = tmp_path / "empty.json"
     path.write_text("[]", encoding="utf-8")
 
-    with pytest.raises(ValueError, match="No characters found"):
+    with pytest.raises(ValueError, match="No records found"):
         load_json(path)
 
 

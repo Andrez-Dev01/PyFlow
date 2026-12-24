@@ -16,7 +16,7 @@ EXPECTED_FIELDS = [
 
 
 def load_csv(file_path):
-    characters = []
+    records = []
 
     try:
         with open(file_path, encoding="utf-8", newline="") as file:
@@ -25,7 +25,7 @@ def load_csv(file_path):
 
             for line_number, row in enumerate(reader, start=2):
                 _validate_power_level(row.get("Power Level"), file_path, line_number)
-                characters.append(row)
+                records.append(row)
 
     except FileNotFoundError:
         raise FileNotFoundError(f"File not found: {file_path}")
@@ -36,10 +36,10 @@ def load_csv(file_path):
     except csv.Error as error:
         raise csv.Error(f"Malformed CSV in {file_path}: {error}")
 
-    if len(characters) == 0:
-        raise ValueError(f"No characters found in {file_path}")
+    if len(records) == 0:
+        raise ValueError(f"No records found in {file_path}")
 
-    return characters
+    return records
 
 
 def is_whole_number(value):
@@ -58,7 +58,7 @@ def is_whole_number(value):
 
 def _require_columns(fieldnames, file_path):
     if not fieldnames:
-        raise ValueError(f"No characters found in {file_path}")
+        raise ValueError(f"No records found in {file_path}")
 
     missing = [name for name in EXPECTED_FIELDS if name not in fieldnames]
     if missing:
